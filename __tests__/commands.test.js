@@ -2,6 +2,7 @@ describe('browser.commands', () => {
   test('getAll', (done) => {
     const callback = jest.fn(() => done());
     expect(jest.isMockFunction(browser.commands.getAll)).toBe(true);
+    jest.clearAllMocks();
     browser.commands.getAll(callback);
     expect(browser.commands.getAll).toHaveBeenCalledTimes(1);
     expect(callback).toBeCalled();
@@ -13,6 +14,7 @@ describe('browser.commands', () => {
     expect(jest.isMockFunction(browser.commands.onCommand.addListener)).toBe(
       true
     );
+    jest.clearAllMocks();
     browser.commands.onCommand.addListener(() => {});
     expect(browser.commands.onCommand.addListener).toHaveBeenCalledTimes(1);
   });
