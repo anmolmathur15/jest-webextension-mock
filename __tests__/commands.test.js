@@ -1,4 +1,8 @@
 describe('browser.commands', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   test('getAll', (done) => {
     const callback = jest.fn(() => done());
     expect(jest.isMockFunction(browser.commands.getAll)).toBe(true);
@@ -6,9 +10,11 @@ describe('browser.commands', () => {
     expect(browser.commands.getAll).toHaveBeenCalledTimes(1);
     expect(callback).toBeCalled();
   });
+
   test('getAll promise', () => {
     return expect(browser.commands.getAll()).resolves.toBeUndefined();
   });
+
   test('onCommand.addListener', () => {
     expect(jest.isMockFunction(browser.commands.onCommand.addListener)).toBe(
       true
