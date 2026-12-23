@@ -1,4 +1,8 @@
 describe('browser.commands', () => {
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
   test('getAll', (done) => {
     const callback = jest.fn(() => done());
     expect(jest.isMockFunction(browser.commands.getAll)).toBe(true);
